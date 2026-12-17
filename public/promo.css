@@ -1,0 +1,46 @@
+/* Promotion History & Career Progression dashboard. Reuses the Executive Dashboard look (navy bar, white panels). No black. */
+#promotion-history { --ex-navy: #0F3563; --ex-text: #16415F; --ex-muted: #5C7A92; --ex-line: #D9E6F2; --ex-bg: #F3F7FA; --pr-green: #1B9E5A; }
+.pr-btn { background: #FFFFFF; color: var(--ex-text); border: 1px solid #C9DCEA; border-radius: 8px; padding: 7px 13px; font-size: 16px; font-weight: 600; cursor: pointer; }
+.exec-bar .pr-btn { background: #FFFFFF; }
+.pr-btn:hover { background: #EAF3FA; }
+.pr-btn.on { background: var(--ex-navy); color: #FFFFFF; border-color: var(--ex-navy); }
+.pr-filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 12px; padding: 12px 16px; }
+.pr-filters label { display: flex; flex-direction: column; gap: 4px; font-size: 15px; font-weight: 600; color: var(--ex-muted); }
+.pr-filters select, .pr-filters input { border: 1px solid #C9DCEA; border-radius: 8px; padding: 7px 10px; font-size: 16px; color: var(--ex-text); background: #FFFFFF; min-width: 120px; }
+.pr-filters .pr-search input { min-width: 240px; }
+.pr-kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.pr-kpi { background: #FFFFFF; border: 1px solid var(--ex-line); border-radius: 14px; padding: 12px 14px; box-shadow: 0 1px 4px rgba(22, 65, 95, 0.08); cursor: pointer; border-top: 4px solid var(--kc, #2F80ED); min-width: 0; text-align: left; font: inherit; color: var(--ex-text); }
+.pr-kpi small { display: block; color: var(--ex-muted); font-size: 15px; font-weight: 600; }
+.pr-kpi strong { display: block; font-size: 26px; line-height: 1.25; }
+.pr-kpi em { display: block; font-style: normal; font-size: 14.5px; color: var(--ex-muted); }
+.pr-kpi.on { background: #EAF3FA; box-shadow: 0 0 0 2px var(--kc, #2F80ED); }
+.pr-main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); gap: 14px; margin-bottom: 14px; align-items: start; }
+.pr-lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.pr-counts { font-size: 15px; color: var(--ex-muted); text-align: right; }
+.pr-legend { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 2px 0 6px; max-height: 96px; overflow: auto; }
+.pr-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #C9DCEA; border-radius: 16px; padding: 3px 4px 3px 9px; font-size: 15px; color: var(--ex-text); background: #FFFFFF; cursor: pointer; }
+.pr-chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.pr-chip.sel { background: #EAF3FA; box-shadow: 0 0 0 2px var(--cc, #2F80ED); }
+.pr-chip b { border: 0; background: #EDF3F8; color: var(--ex-muted); border-radius: 50%; width: 17px; height: 17px; font-size: 15px; line-height: 15px; cursor: pointer; padding: 0; }
+.pr-detail { min-height: 300px; font-size: 16px; color: var(--ex-text); }
+.pr-detail h4 { margin: 0 0 2px; font-size: 18px; } .pr-detail h5 { margin: 12px 0 4px; font-size: 16px; color: var(--ex-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+.pr-facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 8px 0; } .pr-facts dt { color: var(--ex-muted); } .pr-facts dd { margin: 0; font-weight: 600; }
+.pr-badge { display: inline-block; border-radius: 10px; padding: 1px 9px; font-size: 14.5px; font-weight: 700; }
+.pr-badge.PROMOTED { background: #DDF3E6; color: #137A44; } .pr-badge.NOT_PROMOTED { background: #EEF3F7; color: #4F6F86; } .pr-badge.NO_HISTORY { background: #FDE9D3; color: #9A5A00; } .pr-badge.INCOMPLETE { background: #FFF1C9; color: #7A5200; }
+.pr-flag { background: #FFF6E0; border: 1px solid #F3D68A; color: #7A5200; border-radius: 8px; padding: 5px 9px; margin: 4px 0; font-size: 15px; }
+.pr-timeline { list-style: none; margin: 4px 0; padding: 0 0 0 14px; border-left: 2px solid #C9DCEA; }
+.pr-timeline li { position: relative; padding: 4px 0 8px 12px; }
+.pr-timeline li::before { content: ''; position: absolute; left: -21px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: #9DB4C7; }
+.pr-timeline li.promo::before { background: var(--pr-green); box-shadow: 0 0 0 3px #DDF3E6; }
+.pr-timeline small { display: block; color: var(--ex-muted); }
+.pr-pickbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.pr-picker { max-height: 330px; overflow: auto; border: 1px solid var(--ex-line); border-radius: 10px; }
+.pr-pick { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid #EDF3F8; font-size: 15px; cursor: pointer; }
+.pr-pick:hover { background: #F3F9FD; } .pr-pick .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-pager { display: flex; gap: 8px; align-items: center; justify-content: flex-end; padding: 8px 0 2px; font-size: 15px; color: var(--ex-muted); }
+.pr-pager button { border: 1px solid #C9DCEA; background: #FFFFFF; color: var(--ex-text); border-radius: 6px; padding: 4px 10px; cursor: pointer; } .pr-pager button:disabled { opacity: 0.45; cursor: default; }
+.pr-sort { cursor: pointer; user-select: none; } .pr-sort:hover { background: #D3E8F6; }
+#promotion-history .exec-tbl tr.sel td { background: #EAF3FA; } #promotion-history .exec-tbl tbody tr { cursor: pointer; }
+@media (max-width: 1500px) { .pr-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1250px) { .pr-main, .pr-lower { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .pr-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

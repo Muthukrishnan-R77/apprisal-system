@@ -1,0 +1,55 @@
+/* Module Comparison - Executive Financial Analysis. xc- classes only, scoped to #module-comparison. White / light-blue / navy. */
+#module-comparison [hidden], #module-comparison .fc-modal[hidden] { display: none !important; }
+#module-comparison .xc-filters { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; padding: 12px 14px; }
+#module-comparison .xc-filters label { display: flex; flex-direction: column; gap: 3px; font-size: 16px; font-weight: 600; color: #173B5E; min-width: 150px; }
+#module-comparison .xc-filters select, #module-comparison .xc-form select, #module-comparison .xc-form textarea { box-sizing: border-box; height: 36px; background: #fff; color: #173B5E; border: 1px solid #C8D8E8; border-radius: 8px; padding: 0 8px; font-size: 17px; font-weight: 400; }
+#module-comparison .xc-banner { margin: 12px 0 0; padding: 9px 14px; border-radius: 6px; border: 1px solid #C9DCEA; background: #EAF3FA; font-size: 16px; color: #173B5E; }
+#module-comparison .xc-banner.warn { background: #FFF4E5; border-color: #F0A860; } #module-comparison .xc-banner.err { background: #FDECEA; border-color: #E8B4B0; } #module-comparison .xc-banner.ok { background: #E6F4EA; border-color: #A8D5B5; }
+#module-comparison .xc-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+#module-comparison .xc-card { background: #fff; border: 1px solid #D5E3F0; border-top: 4px solid #123B63; border-radius: 8px; padding: 10px 14px; box-shadow: 0 1px 3px rgba(18, 59, 99, 0.06); min-height: 108px; display: flex; flex-direction: column; gap: 2px; }
+#module-comparison .xc-card.low { border-top-color: #2E9E5B; } #module-comparison .xc-card.high { border-top-color: #B3261E; }
+#module-comparison .xc-ct { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; color: #5B7A96; text-transform: uppercase; }
+#module-comparison .xc-cv { font-size: 24px; color: #123B63; line-height: 1.2; } #module-comparison .xc-cv i { font-size: 17px; font-style: normal; color: #5B7A96; font-weight: 600; } #module-comparison .xc-dash { color: #8AA3BA; }
+#module-comparison .xc-cm { font-size: 16px; color: #173B5E; } #module-comparison .xc-card small { font-size: 15px; color: #5B7A96; }
+#module-comparison .xc-panel { background: #fff; border: 1px solid #D5E3F0; border-radius: 8px; padding: 12px 14px; margin-top: 12px; box-shadow: 0 1px 3px rgba(18, 59, 99, 0.06); }
+#module-comparison .xc-ph { margin-bottom: 8px; } #module-comparison .xc-ph h4 { margin: 0; color: #123B63; font-size: 18px; } #module-comparison .xc-ph span { font-size: 15px; color: #5B7A96; }
+#module-comparison .xc-scroll { overflow-x: auto; }
+#module-comparison table.xc-tbl { width: 100%; border-collapse: collapse; font-size: 17px; }
+#module-comparison table.xc-tbl th { background: #EAF3FA; color: #123B63; border: 1px solid #C9DCEA; padding: 8px 10px; text-align: center; vertical-align: top; }
+#module-comparison table.xc-tbl th.l, #module-comparison table.xc-tbl td.l { text-align: left; }
+#module-comparison table.xc-tbl td { border: 1px solid #DCE8F1; padding: 7px 10px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#module-comparison table.xc-tbl td.l { white-space: normal; color: #173B5E; } #module-comparison table.xc-tbl td small { white-space: normal; font-weight: 400; color: #5B7A96; }
+#module-comparison table.xc-tbl td.na { text-align: center; color: #6C7F90; font-style: italic; background: #F7FAFC; }
+#module-comparison table.xc-tbl td.fav { color: #1E6B3A; font-weight: 700; background: #F1FAF4; }
+#module-comparison tr.xc-grp th { background: #D5E3F0; text-align: left; font-size: 15px; letter-spacing: 0.03em; text-transform: uppercase; padding: 5px 10px; }
+#module-comparison tr.xc-key td { background: #123B63; color: #fff; font-weight: 700; font-size: 17px; border-color: #1F4E79; } #module-comparison tr.xc-key td.l { color: #fff; } #module-comparison tr.xc-key td.na { background: #3B5F82; color: #DDE9F5; }
+#module-comparison .xc-lowtag { display: inline-block; margin-top: 2px; padding: 1px 8px; border-radius: 10px; background: #E6F4EA; color: #1E6B3A; font-size: 14.5px; font-weight: 700; }
+#module-comparison .xc-mh { display: block; font-size: 17px; } #module-comparison table.xc-tbl th small { display: block; font-weight: 400; color: #5B7A96; }
+#module-comparison .xc-st { display: inline-block; margin-top: 3px; padding: 1px 8px; border-radius: 10px; font-size: 14.5px; font-weight: 700; }
+#module-comparison .xc-st.CURRENT { background: #E6F4EA; color: #1E6B3A; } #module-comparison .xc-st.OUTDATED { background: #FFF4E5; color: #9A5B00; } #module-comparison .xc-st.NOT_CALCULATED, #module-comparison .xc-st.NOT_READY { background: #ECEFF3; color: #4F6F86; }
+#module-comparison .xc-open { display: block; margin: 6px auto 0; font-size: 15px; padding: 4px 8px; }
+#module-comparison .xc-chart { padding: 2px; } #module-comparison .xc-chart h5 { margin: 0 0 4px; color: #123B63; font-size: 17px; } #module-comparison .xc-chart svg { width: 100%; height: auto; display: block; }
+#module-comparison .xc-charts3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+#module-comparison .xc-twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } #module-comparison .xc-twocol .xc-chart { background: #fff; border: 1px solid #D5E3F0; border-radius: 8px; padding: 12px 14px; margin-top: 12px; }
+#module-comparison .xc-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 15px; margin: 2px 0 6px; } #module-comparison .xc-legend i, #module-comparison .xc-mini i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+#module-comparison .xc-dgrp { margin: 8px 0; } #module-comparison .xc-dgrp b { font-size: 16px; color: #123B63; }
+#module-comparison .xc-hrow { display: grid; grid-template-columns: 1fr 130px; gap: 8px; align-items: center; margin: 2px 0; font-size: 15px; } #module-comparison .xc-hbar { background: #F1F6FB; border-radius: 3px; height: 14px; } #module-comparison .xc-hbar i { display: block; height: 14px; border-radius: 3px; } #module-comparison .xc-hrow span { text-align: right; font-variant-numeric: tabular-nums; }
+#module-comparison .xc-c4h { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; } #module-comparison .xc-c4h select { height: 32px; border: 1px solid #C8D8E8; border-radius: 8px; padding: 0 8px; background: #fff; color: #173B5E; font-size: 16px; }
+#module-comparison .xc-donut { display: grid; grid-template-columns: 190px 1fr; gap: 12px; align-items: center; margin-top: 6px; } #module-comparison .xc-donut svg { width: 190px; height: 190px; }
+#module-comparison table.xc-mini { width: 100%; border-collapse: collapse; font-size: 16px; } #module-comparison table.xc-mini th { text-align: left; color: #5B7A96; font-size: 15px; padding: 3px 6px; border-bottom: 1px solid #D5E3F0; } #module-comparison table.xc-mini td { padding: 3px 6px; border-bottom: 1px solid #EEF3F8; font-variant-numeric: tabular-nums; }
+#module-comparison .xc-hint { font-size: 15px; color: #5B7A96; font-weight: 400; }
+#module-comparison .xc-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 8px 0; }
+#module-comparison .xc-opt { position: relative; border: 2px solid #C9DCEA; border-radius: 8px; padding: 10px 12px; cursor: pointer; display: block; background: #fff; color: #173B5E; }
+#module-comparison .xc-opt input { position: absolute; opacity: 0; pointer-events: none; }
+#module-comparison .xc-opt.sel { border-color: #2E9E5B; background: #F4FBF6; box-shadow: 0 0 0 2px #CFEBD8; } #module-comparison .xc-opt.dis { opacity: 0.6; cursor: not-allowed; }
+#module-comparison .xc-check { position: absolute; top: 8px; right: 10px; background: #2E9E5B; color: #fff; font-size: 14.5px; font-weight: 700; padding: 1px 8px; border-radius: 10px; }
+#module-comparison .xc-opt b { display: block; font-size: 17px; color: #123B63; padding-right: 70px; } #module-comparison .xc-opt small { color: #5B7A96; font-size: 15px; }
+#module-comparison .xc-opt dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin: 6px 0 0; font-size: 16px; } #module-comparison .xc-opt dd { margin: 0; text-align: right; font-weight: 600; } #module-comparison .xc-na { margin-top: 8px; font-size: 15px; color: #6C7F90; font-style: italic; }
+#module-comparison .xc-sum { margin-top: 10px; } #module-comparison .xc-sum h5 { margin: 0 0 6px; color: #123B63; }
+#module-comparison .xc-kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 14px; margin-bottom: 10px; } #module-comparison .xc-kv div span { display: block; font-size: 14.5px; color: #5B7A96; } #module-comparison .xc-kv div b { font-size: 17px; color: #123B63; }
+#module-comparison .xc-big { background: #123B63; border-radius: 6px; padding: 6px 10px; } #module-comparison .xc-big span { color: #cfe0f0 !important; } #module-comparison .xc-big b { color: #fff !important; font-size: 19px !important; }
+#module-comparison .xc-form { display: grid; grid-template-columns: 300px 1fr; gap: 12px; margin-top: 12px; } #module-comparison .xc-form label { display: flex; flex-direction: column; gap: 3px; font-size: 16px; font-weight: 600; color: #173B5E; } #module-comparison .xc-form textarea { height: 64px; padding: 6px 8px; }
+#module-comparison .xc-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; } #module-comparison .xc-chk { display: flex; flex-direction: row !important; align-items: center; gap: 6px; font-size: 16px; font-weight: 400; }
+#module-comparison .xc-banner code { background: #D5E3F0; padding: 0 4px; border-radius: 3px; }
+@media (max-width: 1250px) { #module-comparison .xc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } #module-comparison .xc-charts3, #module-comparison .xc-twocol { grid-template-columns: 1fr; } #module-comparison .xc-form { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { #module-comparison .xc-cards { grid-template-columns: 1fr; } #module-comparison .xc-donut { grid-template-columns: 1fr; justify-items: center; } }

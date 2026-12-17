@@ -1,0 +1,15 @@
+node_modules/
+*.db
+npm-debug.log*
+.DS_Store
+
+# employee, salary and promotion data - never published
+data/
+company-data/
+docs/reports/
+*.db-wal
+*.db-shm
+*.csv
+*.xlsx
+*.zip
+.env*

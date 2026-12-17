@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TVS Sensing Solutions | Employee Appraisal & Increment Simulation System</title>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="alternate icon" type="image/png" href="/tvs-logo.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/sim.css" />
+    <link rel="stylesheet" href="/exec.css" />
+    <link rel="stylesheet" href="/promo.css" />
+    <link rel="stylesheet" href="/journey.css" />
+    <link rel="stylesheet" href="/modelcreation.css" />
+    <link rel="stylesheet" href="/salarycalc.css" />
+    <link rel="stylesheet" href="/fincompare.css" />
+    <link rel="stylesheet" href="/modulecomparison.css" />
+    <link rel="stylesheet" href="/calcreport.css" />
+    <link rel="stylesheet" href="/scoreupload.css" />
+    <link rel="stylesheet" href="/enterprise.css" />
+    <link rel="stylesheet" href="/appraisal.css" />
+    <link rel="stylesheet" href="/history.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- SIDEBAR NAVIGATION -->
+      <aside class="sidebar" id="sidebar">
+        <div class="brand-block">
+          <img src="/logo.svg" alt="TVS Sensing Solutions Logo" class="brand-logo" onerror="this.onerror=null;this.src='/tvs-logo.png';" />
+          <div class="brand-text">
+            <span class="brand-company">TVS Sensing Solutions</span>
+            <span class="brand-suite">Appraisal Suite</span>
+          </div>
+        </div>
+        <div class="sidebar-meta">
+          <span class="meta-label">ENTERPRISE SYSTEM</span>
+          <span class="meta-status"><span class="status-indicator"></span>Active FY <span id="sidebarFy">—</span></span>
+        </div>
+        <nav id="navMenu" class="nav-menu"></nav>
+        <div class="sidebar-footer">
+          <div class="tvs-badge">
+            <span class="badge-icon">🛡️</span>
+            <div>
+              <div class="tvs-badge-title">TVS Sensing Solutions</div>
+              <div class="tvs-badge-sub">HR & Compensation Portal</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT PANEL -->
+      <main class="main-panel">
+        <!-- TOPBAR -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="sidebarToggle" class="icon-button" aria-label="Toggle navigation" title="Toggle Sidebar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+            <div class="topbar-title-wrap">
+              <h2 class="topbar-heading">Employee Appraisal & Increment Simulation System</h2>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <div class="admin-wrap">
+              <button type="button" id="adminMenuBtn" class="pill-chip admin-btn" aria-haspopup="menu" aria-expanded="false" title="Administration: configuration, financial years, users, audit history, settings">⚙ Administration ▾</button>
+              <div id="adminMenu" class="admin-menu" role="menu" hidden></div>
+            </div>
+            <label class="pill-chip fy-pill" title="Financial year: also sets the year filter of the open page">
+              <span class="dot-live"></span>
+              <span class="pill-label">FY</span>
+              <select id="headerFy" aria-label="Financial year"><option value="">—</option></select>
+              <strong id="selectedYearLabel" hidden>—</strong>
+            </label>
+            <div class="pill-chip model-pill" title="Approved Final Model">
+              <span class="pill-label">Active Model</span>
+              <strong id="headerModelLabel">—</strong>
+            </div>
+            <div class="user-card">
+              <div class="avatar" id="userAvatar">AK</div>
+              <div class="user-details">
+                <strong id="userName">Asha Kumar</strong>
+                <small id="userRole">HR Manager</small>
+              </div>
+            </div>
+          </div>
+        </header>
+        <nav id="subNav" class="sub-nav" hidden></nav>
+
+        <!-- 1. DASHBOARD OVERVIEW -->
+        <section id="dashboard" class="page-section">
+          <div class="ex-bar">
+            <div class="ex-title"><h3>Executive Dashboard</h3></div>
+            <div class="ex-filters">
+              <label class="ex-f"><span>Department</span><select id="exDept"></select></label>
+              <label class="ex-f"><span>Salary Component</span><select id="exBasis"><option value="CTC1">CTC1 (annual)</option><option value="CTC2">CTC2 (annual)</option><option value="CTC3">CTC3 (annual)</option><option value="GROSS">Gross (annual)</option><option value="BASIC">Basic (annual)</option></select></label>
+              <label class="ex-f"><span>Financial Year</span><select id="exFy"></select></label>
+              <label class="ex-f"><span>Dashboard View</span><select id="exView"><option value="executive">Executive View</option><option value="headcount">Headcount View</option><option value="growth">Growth View</option></select></label>
+              <button type="button" id="exReset" class="ex-btn">Reset</button>
+              <button type="button" id="exRefresh" class="ex-btn primary">⟳ Refresh</button>
+              <div class="exec-bell-wrap"><button type="button" id="exBell" class="exec-bell" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="exBellN" class="exec-badge" hidden>0</span></button><div id="exBellList" class="exec-notes" hidden></div></div>
+            </div>
+          </div>
+          <div id="exLoad" class="exec-load" hidden>Loading dashboard data…</div>
+          <div id="exErr"></div>
+          <div id="exKpis" class="ex-kpis"></div>
+          <div class="ex-grid">
+            <div class="ex-card" id="exCard1"><div class="ex-ch"><h4 id="exT1">Department-wise Cost (Annual)</h4><div class="ex-tools"><div class="ex-seg" data-chart="dept"><button type="button" class="on" data-v="cost">Annual Cost (₹)</button><button type="button" class="" data-v="head">Headcount</button></div></div></div><div id="exC1" class="ex-chart"></div><div id="exN1" class="ex-foot"></div></div>
+            <div class="ex-card" id="exCard2"><div class="ex-ch"><h4 id="exT2">Total CTC Trend by Financial Year</h4><div class="ex-tools"><div class="ex-seg" data-chart="ctc"><button type="button" class="on" data-v="total">Total CTC</button><button type="button" class="" data-v="yoy">YoY Growth</button></div></div></div><div class="ex-trend"><div id="exC2" class="ex-chart"></div><aside id="exGrowth" class="ex-growth"></aside></div><div id="exN2" class="ex-foot"></div></div>
+            <div class="ex-card" id="exCard3"><div class="ex-ch"><h4 id="exT3">Grade-wise Cost</h4><div class="ex-tools"><select id="exGradeDept" class="ex-mini" aria-label="Department for the grade chart"></select><div class="ex-seg" data-chart="grade"><button type="button" class="on" data-v="cost">Cost by Grade</button><button type="button" class="" data-v="count">Employee Count</button></div></div></div><div id="exC3" class="ex-chart"></div><div id="exN3" class="ex-foot"></div></div>
+            <div class="ex-card" id="exCard4"><div class="ex-ch"><h4 id="exT4">Year-wise Promotions &amp; Increments</h4><div class="ex-tools"><div class="ex-legend"><span><i class="p"></i>Employees Promoted</span><span><i class="n"></i>Increment Only</span></div><div class="ex-seg" data-chart="ev"><button type="button" class="on" data-v="recent">Recent</button><button type="button" class="" data-v="all">All years</button></div></div></div><div id="exC4" class="ex-chart"></div><div id="exN4" class="ex-foot"></div></div>
+          </div>
+          <div id="exTip" class="exec-tip" hidden></div>
+          <div id="exModal" class="exec-modal" hidden></div>
+        </section>
+
+        <!-- 2. EMPLOYEE MASTER -->
+        <section id="employee-master" class="page-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Workforce Management</span>
+              <h3>Employee Master Directory</h3>
+              <p class="section-sub">Employee Master records exactly as imported (original 8 columns) with each employee's latest imported salary record. Test records are labelled; blank values are shown as “not provided”.</p>
+            </div>
+          </div>
+          <div id="emKpis" class="sim-kpis em-kpis"></div>
+          <div class="panel sim-toolbar">
+            <label class="sim-search">Employee code / name<input id="emQ" type="search" placeholder="e.g. 7001 or ARUN" /></label>
+            <label>Department<select id="emDept"></select></label>
+            <label>Grade<select id="emGrade"></select></label>
+            <label>Cost type<select id="emCost"></select></label>
+            <label>Dataset<select id="emDataset"><option value="">All records</option><option>Company dataset</option><option>Test dataset</option><option>Salary data only</option></select></label>
+            <label>Employment status<select id="emStatus"><option value="">All</option><option>Active</option><option>Inactive</option><option>Not Available</option></select></label>
+            <label class="sim-check"><input type="checkbox" id="emSalary" /> Only employees with salary records</label>
+          </div>
+          <div class="panel table-panel"><div id="emTable" class="sim-table-wrap"></div><div id="emNote" class="sim-note"></div></div>
+        </section>
+
+        <!-- 3. EMPLOYEE SALARY HISTORY -->
+                <section id="salary-history" class="page-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Compensation Records</span>
+              <h3>Employee Salary History</h3>
+              <p class="section-sub">Company salary records exactly as supplied (all 34 source columns). Blank cells mean “not recorded” and are never treated as zero.</p>
+            </div>
+          </div>
+
+          <div id="shKpis" class="sim-kpis sh-kpis"></div>
+
+          <div class="panel sim-toolbar">
+            <label>Employee<select id="shEmp"></select></label>
+            <label>Financial Year<select id="shFy"></select></label>
+            <label class="sim-search">Code / Name<input id="shQ" type="search" placeholder="Search…" /></label>
+            <label>Component group<select id="shGroup">
+              <option value="core">Core pay (Basic, DA, HRA, Gross, CTC)</option>
+              <option value="allow">All allowances</option>
+              <option value="ded">PF, ESI, Bonus</option>
+              <option value="incr">Increments (amount / %)</option>
+              <option value="ctcs">CTC1 / CTC2 / CTC3 / CTCOthers</option>
+              <option value="all">All columns</option>
+            </select></label>
+            <div class="sim-actions">
+              <button class="secondary-btn" id="shXlsx" type="button">Export Excel</button>
+              <button class="secondary-btn" id="shPdf" type="button">Export PDF</button>
+            </div>
+          </div>
+
+          <div class="panel table-panel">
+            <div class="sim-tabs" role="tablist">
+              <button class="sim-tab active" data-shtab="rec" type="button">Salary Records</button>
+              <button class="sim-tab" data-shtab="cmp" type="button">Compare Financial Years</button>
+              <button class="sim-tab" data-shtab="val" type="button">Data Validation Report</button>
+            </div>
+            <div id="shTabRec" class="sim-tabpane"><div id="shTable" class="sim-table-wrap"></div><div class="sim-note" id="shNote"></div></div>
+            <div id="shTabCmp" class="sim-tabpane" hidden></div>
+            <div id="shTabVal" class="sim-tabpane" hidden></div>
+          </div>
+        </section>
+
+        <!-- 4. PROMOTION HISTORY -->
+        <section id="promotion-history" class="page-section">
+          <div class="ph-banner"><span class="ph-banner-ic" aria-hidden="true">🏆</span><div><span class="eyebrow">Appraisal · Step 4</span><h3>Promotion</h3><p>Employee career progression and grade promotion analytics</p></div></div>
+          <div class="ap-promo-note" id="apPromoNote" role="note"><b>Promotion proposals are not available yet.</b> The system holds promotion history only. No proposed grade, proposed designation, promotion status or promotion rule exists in the data, so none is shown or calculated, and no promotion or promotion order is created here. HR must supply the promotion proposal data and rules before a proposal list can be shown. Employee designation is also not recorded in the Employee Master.</div>
+          <div id="phLoad" class="fms-def" hidden>Loading promotion data…</div>
+          <div id="phError"></div>
+          <div id="phTab">
+            <nav class="ph-crumbs" id="phCrumbs" aria-label="Breadcrumb"></nav>
+
+            <div id="phL1">
+              <div id="phKpis"></div>
+
+              <div class="ph-ana">
+                <div class="mc-card ph-an" id="phTrendCard">
+                  <h4 class="mc-title">Promotion Trend <small>(Last 5 Financial Years)</small></h4>
+                  <div id="phTrend"></div>
+                </div>
+                <div class="mc-card ph-an ph-gd" id="phGradeCard">
+                  <div class="ph-gd-head"><h4 class="mc-title">Grade-wise Promotion Distribution</h4><button type="button" class="mc-btn" id="phGradeReset" data-pgrade-clear hidden>Reset grade filter</button></div>
+                  <div id="phGradeDist"></div>
+                </div>
+                <div class="mc-card ph-an" id="phInsightCard">
+                  <h4 class="mc-title">Promotion Insights</h4>
+                  <div id="phInsights"></div>
+                </div>
+              </div>
+
+              <div class="mc-card ph-filters ph-fbar">
+                <div class="ph-fhead"><h4 class="mc-title">Search and Filters</h4><span id="gfCount" class="fms-def"></span></div>
+                <div class="ph-frow">
+                  <label>Department<select id="gfDept"></select></label>
+                  <label>Financial Year<select id="gfYear"></select></label>
+                  <label>Current Grade<select id="gfGrade"></select></label>
+                  <label>Employee Code<input id="gfCode" type="search" placeholder="e.g. 6003" /></label>
+                  <label>Employee Name<input id="gfName" type="search" placeholder="e.g. HHH80" /></label>
+                  <div class="ph-fbtns"><button type="button" class="mc-btn" id="gfReset">Reset</button><button type="button" class="mc-btn" data-export="all" data-format="csv">Export CSV</button><button type="button" class="mc-btn mc-primary" data-export="all" data-format="xlsx">Export Excel</button></div>
+                </div>
+              </div>
+
+              <div class="mc-card" id="phMatches" hidden><h4 class="mc-title">Matching Employees</h4><div id="phGradeNote" class="ph-gd-note" hidden></div><div id="phMatchTable" class="fms-wrap ph-short"></div></div>
+
+              <div class="mc-card ph-deptcard">
+                <div class="ph-fhead"><h4 class="mc-title">Department-wise Promotion Analysis</h4><span id="phDeptCount" class="fms-def"></span></div>
+                <div id="phDeptTable" class="fms-wrap"></div>
+              </div>
+            </div>
+
+            <div id="phL2" hidden>
+              <div class="ph-actions ph-nav"><button type="button" class="mc-btn" data-go="overview">← Back to All Departments</button></div>
+              <div class="mc-card"><h4 class="mc-title" id="dpTitle"></h4><div id="dpSummary"></div></div>
+              <div class="mc-card">
+                <h4 class="mc-title">Employees</h4>
+                <div class="mc-grid fms-grid">
+                  <label>Search<input id="dpQ" type="search" placeholder="Employee code or name" /></label>
+                  <label>Current Grade<select id="dpGrade"></select></label>
+                  <label>Promotion Status<select id="dpStatus"></select></label>
+                </div>
+                <div class="ph-actions"><span id="dpCount" class="fms-def"></span><button type="button" class="mc-btn" data-export="deptList" data-format="csv">Employee List CSV</button><button type="button" class="mc-btn" data-export="deptList" data-format="xlsx">Employee List Excel</button><button type="button" class="mc-btn" data-export="deptRecords" data-format="xlsx">Promotion History Excel</button></div>
+                <div id="dpTable" class="fms-wrap"></div>
+                <div id="dpPager" class="ph-actions"></div>
+              </div>
+              <div class="mc-card">
+                <h4 class="mc-title">Year-wise Analysis</h4>
+                <p class="fms-def">Click a financial year to see its employees.</p>
+                <div id="dpYearGraph"></div><div id="dpYearBox"></div>
+              </div>
+              <details class="mc-card fms-details"><summary><h4 class="mc-title">Current Grade Summary</h4><span class="fms-def">Employees in this department by Employee Master grade</span></summary><div id="dpGrades"></div></details>
+            </div>
+
+            <div id="phL3" hidden>
+              <div class="ph-actions ph-nav"><button type="button" class="mc-btn" data-go="department">← Back to Department Employees</button><button type="button" class="mc-btn" data-go="overview">All Departments</button></div>
+              <div id="pjRoot" class="pj" aria-label="Employee Promotion Journey"></div>
+              <div class="mc-card">
+                <h4 class="mc-title">Complete Promotion Records</h4>
+                <div class="ph-actions"><span id="emCount" class="fms-def"></span><button type="button" class="mc-btn" data-export="journey" data-format="csv">Export CSV</button><button type="button" class="mc-btn mc-primary" data-export="journey" data-format="xlsx">Export Excel</button></div>
+                <div id="emTableHist" class="fms-wrap"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. APPRAISAL HISTORY -->
+        <section id="appraisal-history" class="page-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Performance Records</span>
+              <h3>Appraisal History</h3>
+              <p class="section-sub">Rank values from the imported salary history, next to the grade in the Employee Master. The meaning of rank as an appraisal score is not yet confirmed, so no tier, rating or sign-off is shown.</p>
+            </div>
+          </div>
+          <div id="ahBanner"></div>
+          <div class="panel sim-toolbar">
+            <label>Financial year<select id="ahFy"></select></label>
+            <label class="sim-search">Employee code / name<input id="ahQ" type="search" placeholder="e.g. 7001" /></label>
+          </div>
+          <div class="panel table-panel"><div id="ahTable" class="sim-table-wrap"></div><div id="ahNote" class="sim-note"></div></div>
+        </section>
+
+
+
+        <!-- 6. APPRAISAL CONFIGURATION -->
+        <section id="appraisal-configuration" class="page-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">System Setup</span>
+              <h3>Appraisal Grade & Performance Range Configuration</h3>
+              <p class="section-sub">Configure appraisal grade scales (1.0 to 3.0) and performance score bracket sequences.</p>
+            </div>
+          </div>
+          <div class="two-column-form">
+            <!-- Grade Config Form & List -->
+            <div class="panel form-panel">
+              <div class="panel-header">
+                <div class="panel-header-left">
+                  <div class="panel-icon-wrap">⚖️</div>
+                  <div>
+                    <h4>Evaluation Grades (1.0 to 3.0)</h4>
+                    <span class="panel-sub">Manage active evaluation grades</span>
+                  </div>
+                </div>
+              </div>
+              <form id="gradeForm" class="stacked-form">
+                <div class="form-row">
+                  <label>Grade Value <input name="grade_value" type="number" step="0.1" min="1" max="3" placeholder="2.9" required /></label>
+                  <label>Sequence <input name="sequence" type="number" min="1" max="50" value="1" required /></label>
+                </div>
+                <label class="checkbox-row"><input name="is_active" type="checkbox" checked /> Active for current appraisal cycle</label>
+                <button type="submit" class="primary-btn">Save Evaluation Grade</button>
+              </form>
+              <div class="sub-header">Configured Grade Scale</div>
+              <div id="gradeList" class="list-stack"></div>
+            </div>
+
+            <!-- Performance Range Form & List (also shown inside Salary Simulation › Performance Management) -->
+            <div class="panel form-panel" id="rangeConfigPanel">
+              <div class="panel-header">
+                <div class="panel-header-left">
+                  <div class="panel-icon-wrap">🎯</div>
+                  <div>
+                    <h4>Performance Score Ranges</h4>
+                    <span class="panel-sub">Configure score brackets for appraisal matrix</span>
+                  </div>
+                </div>
+              </div>
+              <form id="rangeForm" class="stacked-form">
+                <label>Range Label <input name="label" type="text" placeholder="e.g. Above 95" required /></label>
+                <div class="form-row">
+                  <label>Min Score <input name="min_score" type="number" step="1" min="0" max="100" value="95" required /></label>
+                  <label>Max Score <input name="max_score" type="number" step="1" min="0" max="100" value="100" required /></label>
+                  <label>Seq <input name="sequence" type="number" min="1" value="1" required /></label>
+                </div>
+                <button type="submit" class="primary-btn">Save Score Range</button>
+              </form>
+              <div class="sub-header">Active Performance Ranges</div>
+              <div id="rangeList" class="list-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MODEL CREATION (phase 1) -->
+        <section id="model-creation" class="page-section active">
+          <div class="section-header mc-pagehead">
+            <div>
+              <span class="eyebrow">Appraisal · Step 2</span>
+              <h3>Proposed Model</h3>
+              <p class="section-sub">Configure an increment model, generate and review its appraisal matrix, then compare all models below and select one for simulation. Selecting a model does not change its configuration or matrix.</p>
+            </div>
+          </div>
+
+          <div class="mc-card" id="mcCard">
+            <h4 class="mc-title">Model Configuration</h4>
+            <div class="mc-bar">
+              <div class="mc-summary" id="mcSummary" aria-live="polite"></div>
+              <div class="mc-controls">
+                <select id="mcPick" aria-label="Select module"></select>
+                <button type="button" class="mc-link" id="mcAdd" title="Add a new module">+ New</button>
+                <button type="button" class="mc-link mc-link-del" id="mcDelete" title="Delete the selected module and its matrix">Delete</button>
+                <button type="button" class="mc-btn" id="mcSave">Save Configuration</button>
+                <button type="button" class="mc-btn mc-primary" id="mcGenerate">Generate Matrix</button>
+              </div>
+            </div>
+            <div class="mc-grid">
+              <label>Model Name<input id="mcName" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Model 1" /></label>
+              <label>Increment Type<select id="mcType"><option value="PERCENT">PERCENT</option><option value="FIXED">VALUE</option></select></label>
+              <label><span id="mcLblVal">Increment Value (%)</span><input id="mcValue" type="number" step="any" min="0" autocomplete="off" placeholder="not set" /></label>
+              <label>Salary Basis<select id="mcBasis"></select></label>
+              <label>Highest Grade<input id="mcGrade" type="number" step="0.1" min="1" max="3" autocomplete="off" /></label>
+              <label><span id="mcLblH">Grade Difference (%)</span><input id="mcH" type="number" step="any" min="0" autocomplete="off" /></label>
+              <label><span id="mcLblV">Score Difference (%)</span><input id="mcV" type="number" step="any" min="0" autocomplete="off" /></label>
+              <label>Active Status<select id="mcActive"><option value="1">Active</option><option value="0">Inactive</option></select></label>
+            </div>
+          </div>
+
+          <div id="mcMatrixWrap" hidden>
+            <div class="panel matrix-panel">
+              <div class="panel-header mc-head">
+                <div class="panel-header-left"><h4 id="mcMatrixTitle">Appraisal Matrix (Increment %)</h4><span class="panel-sub" id="mcMatrixSub"></span></div>
+                <div class="mc-mxbtns">
+                  <span class="mc-legend"><i class="mc-k-edit"></i> manually edited <i class="mc-k-pend"></i> unsaved</span>
+                  <button type="button" class="secondary-btn" id="mcDiscard" hidden>Discard Changes</button>
+                  <button type="button" class="primary-btn" id="mcSaveCells" hidden>Save Changes</button>
+                </div>
+              </div>
+              <div class="mc-hint" id="mcEditHint">Click any cell to change its value, then click <strong>Save Changes</strong>.</div>
+              <div id="mcMatrixOut" class="table-wrap mx-wrap"></div>
+            </div>
+          </div>
+
+          <div class="panel ap-propose" id="apPropose">
+            <div class="panel-header"><div class="panel-header-left"><h4>Increment Model Comparison</h4><span class="panel-sub" id="apCmpSub">Annual totals come from the latest saved simulation of each model; a model that has not been simulated shows no totals.</span></div>
+              <div class="su-inline"><label>Financial Year<select id="apFy" autocomplete="off"></select></label><button type="button" class="secondary-btn" data-go="module-comparison">Detailed Module Comparison →</button></div></div>
+            <div id="apSelCur" aria-live="polite"></div>
+            <div class="su-tablewrap"><table class="su-table ap-cmp"><thead><tr><th>Model Name</th><th>Increment Type</th><th>Configured Increment Value</th><th>Salary Basis</th><th>Matrix Version</th><th title="Increase in annual CTC1, CTC2 and CTC3 over current">Total Increment Cost</th><th>Proposed Annual CTC1</th><th>Proposed Annual CTC2</th><th>Proposed Annual CTC3</th><th>Model Status</th></tr></thead><tbody id="apCmpRows"><tr><td colspan="10" class="su-muted">Loading…</td></tr></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- 8. INCREMENT MODEL CONFIGURATION -->
+        <section id="increment-model-configuration" class="page-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Scenario Planning</span>
+              <h3>Increment Model Configuration</h3>
+              <p class="section-sub">Define and calibrate different financial simulation models for executive compensation review.</p>
+            </div>
+          </div>
+          <div class="two-column-form">
+            <form id="modelForm" class="panel form-panel">
+              <div class="panel-header">
+                <div class="panel-header-left">
+                  <div class="panel-icon-wrap">➕</div>
+                  <div>
+                    <h4>Add Simulation Model</h4>
+                    <span class="panel-sub">Create a new compensation scenario</span>
+                  </div>
+                </div>
+              </div>
+              <label>Model Name <input name="name" type="text" placeholder="e.g. Merit Accelerated Model" required /></label>
+              <label>Business Description <textarea name="description" rows="3" placeholder="Strategic compensation objective..."></textarea></label>
+              <label>Formula / Methodology <input name="formula" type="text" placeholder="Matrix increment with performance modifier" /></label>
+              <button type="submit" class="primary-btn">Save Simulation Model</button>
+            </form>
+            <div class="panel form-panel">
+              <div class="panel-header">
+                <div class="panel-header-left">
+                  <div class="panel-icon-wrap">🗂️</div>
+                  <div>
+                    <h4>Active Simulation Models</h4>
+                    <span class="panel-sub">Configured models ready for salary simulation</span>
+                  </div>
+                </div>
+              </div>
+              <div id="modelList" class="list-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- APPRAISAL · 1. UPLOAD APPRAISAL VALUES (the existing score upload: same API, validation, duplicates, history and audit) -->
+        <section id="appraisal-upload" class="page-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Appraisal · Step 1</span>
+              <h3>Upload Appraisal Values</h3>
+              <p class="section-sub">Upload the appraisal score of every employee for the financial year. The file is validated first; nothing is saved until you confirm.</p>
+            </div>
+          </div>
+          <div id="pmUpload" class="su-page">
+            <div class="su-top">
+              <div class="panel su-form">
+                <h4 class="su-title">Upload Appraisal Scores</h4>
+                <div class="su-grid">
+                  <label>Financial Year<select id="suFy" autocomplete="off"></select></label>
+                  <label>Uploaded By<select id="suUser" autocomplete="off"></select></label>
+                  <label class="su-file">Score File (Excel or CSV)<input type="file" id="suFile" accept=".csv,.xlsx,.xls" /></label>
+                </div>
+                <div class="ap-fystat" id="apUpStat" aria-live="polite"></div>
+                <label class="su-check"><input type="checkbox" id="suCorrect" /> Authorised correction – replace scores that are already stored</label>
+                <div id="suCorrectBox" class="su-correct" hidden>
+                  <p id="suCorrectWho"></p>
+                  <label>Correction reason<input type="text" id="suReason" maxlength="300" placeholder="e.g. Corrected after appraisal review committee" /></label>
+                </div>
+                <div class="su-actions">
+                  <a class="secondary-btn" id="suTplXlsx" href="#" role="button">Download Template (Excel)</a>
+                  <a class="secondary-btn" id="suTplCsv" href="#" role="button">Download Template (CSV)</a>
+                  <button type="button" class="primary-btn" id="suPreview">Upload &amp; Preview</button>
+                </div>
+                <div id="suMsg" aria-live="polite"></div>
+              </div>
+              <aside class="panel su-help su-guide" aria-labelledby="suGuideTitle">
+                <div class="sg-head"><h4 class="su-title" id="suGuideTitle">Upload Guide</h4><span>Upload appraisal scores in 4 simple steps.</span></div>
+                <ol class="sg-steps">
+                  <li class="sg-step"><span class="sg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><b><small>1</small>Download</b><p>Get the selected FY template.</p></li>
+                  <li class="sg-step"><span class="sg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M14 3v6h6l-6-6M20 9v2"/><path d="M18.4 14.6a1.9 1.9 0 0 1 2.7 2.7L16 22.4l-3.5.9.9-3.5z"/></svg></span><b><small>2</small>Fill Scores</b><p>Enter Appraisal Score only.</p></li>
+                  <li class="sg-step"><span class="sg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8a4 4 0 0 1 .5 7.97"/><path d="M12 12v9M9 15l3-3 3 3"/></svg></span><b><small>3</small>Upload &amp; Validate</b><p>Upload the file and review validation results.</p></li>
+                  <li class="sg-step sg-ok"><span class="sg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><b><small>4</small>Confirm</b><p>Save after confirmation.</p></li>
+                </ol>
+                <p class="sg-warn" role="note"><span class="sg-mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>Existing scores cannot be overwritten through normal uploads. Use Authorised Correction with HR approval and reason.</p>
+                <p class="sg-info" role="note"><span class="sg-mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>Employees are matched using Employee Code; the name is for reference only.</p>
+                <div class="su-ranges" id="suRanges"></div>
+              </aside>
+            </div>
+
+            <div id="suPreviewBox" hidden>
+              <h4 class="ap-h">Validation Summary</h4>
+              <div id="suCards" class="su-cards"></div>
+              <div id="suOther" class="su-note"></div>
+              <div class="panel" id="suPrevPanel">
+                <div class="panel-header"><div class="panel-header-left"><h4>Employee-wise Preview</h4><span class="panel-sub" id="suPrevSub"></span></div>
+                  <div class="su-inline"><label>Show<select id="suPrevFilter" autocomplete="off"><option value="">All records</option><option value="valid">Valid (will be saved)</option><option value="unchanged">Unchanged</option><option value="rejected">Rejected (all)</option></select></label>
+                  <button type="button" class="secondary-btn" id="suRejDownload">Download Rejected Records</button></div></div>
+                <div class="su-tablewrap ap-prevwrap"><table class="su-table ap-prev"><thead><tr><th>Row</th><th>Employee Code</th><th>Employee Name</th><th>Department</th><th>Grade</th><th>Appraisal Score</th><th>Validation Status</th><th>Remarks</th></tr></thead><tbody id="suPrevRows"></tbody></table></div>
+              </div>
+              <div class="su-confirm" id="suConfirmBar" hidden>
+                <span id="suConfirmText"></span>
+                <button type="button" class="primary-btn" id="suConfirm">Confirm Upload</button>
+                <button type="button" class="secondary-btn" id="suCancel">Cancel</button>
+              </div>
+            </div>
+
+            <div class="ap-next" id="suNext" hidden>
+              <span id="suNextText"></span>
+              <button type="button" class="primary-btn" data-go="model-creation">Continue to Proposed Model →</button>
+            </div>
+          </div>
+
+          <details class="panel ap-collapse" id="apRangesBox">
+            <summary><span>Performance Score Ranges</span><small>Score ranges used by every calculation (the same configuration as Administration › Appraisal Configuration)</small></summary>
+            <div id="pmRanges"><p class="sc-pm-note">Changing a range makes saved simulation results outdated until you recalculate.</p></div>
+          </details>
+          <details class="panel ap-collapse" id="apHistoryBox">
+            <summary><span>Upload History</span><small>Every confirmed upload batch with its saved and rejected records</small></summary>
+            <div id="pmHistory" class="su-page">
+              <div class="panel">
+                <div class="panel-header"><div class="panel-header-left"><h4>Upload Batches</h4></div><div class="su-inline"><label>Financial Year<select id="suhFy" autocomplete="off"></select></label></div></div>
+                <div class="su-tablewrap"><table class="su-table"><thead><tr><th>Batch ID</th><th title="Financial Year">FY</th><th>File Name</th><th>Type</th><th title="Total Records">Total</th><th title="Imported Records">Imported</th><th title="Rejected Records">Rejected</th><th>Uploaded By</th><th title="Upload Date &amp; Time">Date &amp; Time</th><th>Status</th><th></th></tr></thead><tbody id="suhRows"></tbody></table></div>
+              </div>
+              <div class="panel" id="suhDetail" hidden></div>
+            </div>
+          </details>
+        </section>
+
+        <!-- 9. SALARY SIMULATION - CALCULATION RESULTS (replaces the former Employee Salary Simulation workflow; same menu item and route) -->
+        <section id="salary-simulation" class="page-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Appraisal · Step 3</span>
+              <h3>Simulate Model</h3>
+            </div>
+            <!-- calculation actions sit on the title row to keep the results table high on the screen -->
+            <div class="sc-actions sc-headactions">
+              <button type="button" class="primary-btn" id="scCalc">Calculate All Employees</button>
+              <button type="button" class="secondary-btn" id="scRecalc" hidden>Recalculate</button>
+              <button type="button" class="secondary-btn" id="scToCompare" title="Compare the increment models (Proposed Model)">← Proposed Model</button>
+              <button type="button" class="secondary-btn" id="scToFms" title="Open Final Model Selection">Final Model Selection →</button>
+            </div>
+            <div class="sim-chips" hidden><!-- year and module are already shown in the header and in the settings card -->
+              <span class="pill-chip">FY <strong id="scFyChip">—</strong></span>
+              <span class="pill-chip">Module <strong id="scModChip">—</strong></span>
+            </div>
+          </div>
+
+          <div class="sc-toprow sc-toprow-single">
+            <!-- 1 + 2. financial year / module selection, calculation controls and the selected module's information -->
+            <div class="panel sc-select sc-modpanel">
+              <!-- Selected Increment Model: the financial year comes from the header year; department / grade filters are in the results table -->
+              <div class="sc-modcard" id="scModCard" aria-live="polite">
+                <div class="sc-mc-main">
+                  <span class="sc-mc-eyebrow">Selected Increment Model</span>
+                  <h4 class="sc-mc-name"><span id="scMcName">—</span><span class="sc-mc-ver" id="scMcVer"></span></h4>
+                </div>
+                <dl class="sc-modinfo sc-mc-facts" id="scModInfo"></dl>
+                <div class="sc-mc-change">
+                  <button type="button" class="secondary-btn sc-mc-btn" id="scChangeBtn" aria-expanded="false" aria-controls="scMcPick">Change Model</button>
+                  <label class="sc-mc-pick" id="scMcPick" hidden><span class="sr-only">Selected Increment Model</span><select id="scModule" autocomplete="off"></select></label>
+                </div>
+              </div>
+              <div class="ap-selnote" id="scSelNote" hidden></div>
+              <!-- kept for the existing script: the year follows the header, filters are applied from the results table -->
+              <div id="scSelGrid" hidden><select id="scFy" autocomplete="off"></select><select id="scDept" autocomplete="off"></select><select id="scGrade" autocomplete="off"></select></div>
+            </div>
+          </div>
+
+          <!-- 3. calculation status message -->
+          <div id="scStatus"></div>
+
+          <!-- missing data needed before salaries can be calculated -->
+          <div class="panel sc-cfgpanel sc-missing" id="scMissing" hidden>
+            <div class="panel-header"><div class="panel-header-left"><h4>Add the Missing Data</h4><span class="panel-sub">Salaries cannot be calculated until this is supplied. Nothing is filled in or guessed by the system. Each file is checked first and saved only after you confirm.</span></div></div>
+            <div class="sc-missgrid">
+              <section id="scMissMaster" hidden>
+                <h5>1. Employee grades</h5>
+                <p id="scMissMasterText"></p>
+                <ol><li><a class="secondary-btn" id="scTplMaster" href="#" role="button">Download the grade list</a></li><li>Type each employee's real <b>grade</b> (matrix grades are 1.0 to 2.9). The other blank columns are optional. Save as CSV.</li><li><label>Choose the filled file <input type="file" id="scFileMaster" accept=".csv" /></label></li></ol>
+                <div id="scPrevMaster" aria-live="polite"></div>
+              </section>
+              <section id="scMissScore" hidden>
+                <h5>2. Appraisal scores</h5>
+                <p>Needed when a module's amount or percentage changes by score range (Score Difference above 0). Employee rank is not used as a score.</p>
+                <p>Upload the scores in <b>Appraisal › Upload Appraisal Values</b> – the single score upload with validation, duplicate checks and history.</p><p><button type="button" class="primary-btn" data-go="appraisal-upload">Go to Upload Appraisal Values →</button></p><span hidden><a id="scTplScore" href="#"></a><input type="file" id="scFileScore" accept=".csv" /></span>
+                <div id="scPrevScore" aria-live="polite"></div>
+              </section>
+            </div>
+          </div>
+
+          <!-- data that EXISTS in the master data but is not valid: corrected at the source, never re-uploaded here -->
+          <div class="panel sc-cfgpanel" id="scInvalid" hidden></div>
+
+
+          <!-- 4. KPI summary cards (run-level counts from the saved calculation) -->
+          <div id="scCards" class="sc-kpis" hidden><!-- status cards removed from Simulate Model on request; the element stays so the existing script keeps working --></div>
+
+          <!-- 5. employee-wise calculation results (main table, always open) -->
+          <div class="panel sc-resultpanel" id="scResultPanel" hidden>
+            <div class="panel-header sc-cfghead">
+              <div class="panel-header-left"><h4>Employee-wise Calculation Results</h4><span class="panel-sub" id="scResSub"></span></div>
+              <div class="sc-exports">
+                <a class="secondary-btn" id="scExpEmpX" href="#" role="button">Excel</a>
+                <button type="button" class="secondary-btn" id="scExpEmpC">CSV</button>
+                <a class="secondary-btn" id="scExpEmpP" href="#" target="_blank" role="button">PDF</a>
+              </div>
+            </div>
+            <div class="sc-toolbar">
+              <label class="sim-search">Search<input id="scSearch" type="search" autocomplete="off" placeholder="Employee code or name…" /></label>
+              <label>Department<select id="scDept2" autocomplete="off"></select></label>
+              <label>Grade<select id="scGrade2" autocomplete="off"></select></label>
+              <label id="scLocWrap" hidden>Location<select id="scLoc" autocomplete="off"></select></label>
+              <button type="button" class="secondary-btn sc-reset" id="scReset">Reset</button>
+              <label class="sc-narrow sc-inline sc-rowsize">Rows<select id="scPageSize" autocomplete="off"><option>10</option><option selected>25</option><option>50</option><option>100</option></select></label>
+              <button type="button" class="secondary-btn sc-colsbtn" id="scColsBtn" aria-pressed="false">Show all columns</button>
+            </div>
+            <!-- two independent selections: (A) increment models to compare, (B) salary values shown under EVERY selected model -->
+            <div class="sc-viewbar">
+              <fieldset class="sc-viewsel sc-modsel" id="scModSel">
+                <legend class="sr-only">Increment Models to Compare</legend>
+                <span class="sc-viewlbl" aria-hidden="true">Increment Models to Compare</span>
+                <span class="sc-modboxes" id="scModBoxes"></span>
+              </fieldset>
+              <fieldset class="sc-viewsel" id="scViewSel">
+                <legend class="sr-only">Select Values to Show (Per Model)</legend>
+                <span class="sc-viewlbl" aria-hidden="true">Select Values to Show (Per Model)</span>
+                <label class="vm-basic"><input type="checkbox" name="scView" value="basic" autocomplete="off" />Basic</label>
+                <label class="vm-ctc1"><input type="checkbox" name="scView" value="ctc1" autocomplete="off" checked />CTC1</label>
+                <label class="vm-ctc2"><input type="checkbox" name="scView" value="ctc2" autocomplete="off" />CTC2</label>
+                <label class="vm-ctc3"><input type="checkbox" name="scView" value="ctc3" autocomplete="off" />CTC3</label>
+              </fieldset>
+              <span class="sc-viewmsg" id="scViewMsg" role="status" aria-live="polite"></span>
+              <span class="sc-cmpnote" id="scCmpNote" aria-live="polite" hidden></span>
+            </div>
+            <div id="scTable" class="table-wrap sim-table-wrap sc-tablewrap"></div>
+            <div id="scPager" class="sc-pager"></div>
+          </div>
+
+          <!-- 6-8. financial summaries: independent sections, collapsed by default; built from the same saved results as the table -->
+          <div id="scSummaries" class="sc-accs" hidden>
+            <section class="panel sc-acc" data-acc="company">
+              <button type="button" class="sc-acc-head" id="scCompanyBtn" aria-expanded="false" aria-controls="scCompany"><span class="sc-acc-text"><span class="sc-acc-title">Company-level Financial Summary</span><span class="sc-acc-sub" id="scCompanySub"></span></span><svg class="sc-acc-chev" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <div class="sc-acc-body" id="scCompany" role="region" aria-labelledby="scCompanyBtn" hidden></div>
+            </section>
+            <section class="panel sc-acc" data-acc="dept">
+              <button type="button" class="sc-acc-head" id="scDeptSumBtn" aria-expanded="false" aria-controls="scDeptSum"><span class="sc-acc-text"><span class="sc-acc-title">Department-wise Financial Summary</span><span class="sc-acc-sub" id="scDeptSumSub"></span></span><svg class="sc-acc-chev" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <div class="sc-acc-body" id="scDeptSum" role="region" aria-labelledby="scDeptSumBtn" hidden></div>
+            </section>
+            <section class="panel sc-acc" data-acc="grade">
+              <button type="button" class="sc-acc-head" id="scGradeSumBtn" aria-expanded="false" aria-controls="scGradeSum"><span class="sc-acc-text"><span class="sc-acc-title">Grade-wise Financial Summary</span><span class="sc-acc-sub" id="scGradeSumSub"></span></span><svg class="sc-acc-chev" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <div class="sc-acc-body" id="scGradeSum" role="region" aria-labelledby="scGradeSumBtn" hidden></div>
+            </section>
+          </div>
+
+          <!-- records that were not calculated, with the reason -->
+          <div id="scProblems"></div>
+
+          <!-- 5. formulas and configuration (expandable) -->
+          <div class="panel sc-cfgpanel" id="scCfgPanel" hidden>
+            <div class="panel-header sc-cfghead">
+              <div class="panel-header-left"><h4>Calculation Formula &amp; Configuration</h4><span class="panel-sub">Read from the same settings and descriptions the calculation engine uses.</span></div>
+              <button type="button" class="secondary-btn" id="scCfgBtn" aria-expanded="false">Show Formulas</button>
+            </div>
+            <div id="scCfg" hidden></div>
+          </div>
+
+          <!-- employee calculation details (side panel) -->
+          <div id="scDrawerBack" class="sc-drawer-back" hidden></div>
+          <aside id="scDrawer" class="sc-drawer" hidden aria-label="Employee calculation details"></aside>
+        </section>
+
+        <!-- MODULE COMPARISON - EXECUTIVE FINANCIAL ANALYSIS (separate page; reads the saved Salary Simulation results of every module) -->
+        <section id="module-comparison" class="page-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Executive Decision Support</span>
+              <h3>Module Comparison – Executive Financial Analysis</h3>
+              <p class="section-sub">Compares the saved Salary Simulation results of every increment module and the additional annual expenditure each creates. Nothing is recalculated here.</p>
+            </div>
+            <div class="sim-chips"><span class="pill-chip">FY <strong id="xcFyChip">—</strong></span></div>
+          </div>
+
+          <div class="panel xc-filters">
+            <label>Financial Year<select id="xcFy" autocomplete="off"></select></label>
+            <label>Department<select id="xcDept" autocomplete="off"></select></label>
+            <label>Grade<select id="xcGrade" autocomplete="off"></select></label>
+            <label id="xcLocWrap" hidden>Location<select id="xcLoc" autocomplete="off"></select></label>
+            <label>Cost basis<select id="xcBasis" autocomplete="off"><option value="1">CTC1 (annual)</option><option value="2">CTC2 (annual)</option><option value="3">CTC3 (annual)</option></select></label>
+            <button type="button" class="primary-btn" id="xcRefresh">Refresh</button>
+            <button type="button" class="secondary-btn" id="xcReset">Reset Filters</button>
+          </div>
+
+          <div id="xcNotice"></div>
+          <div id="xcCards" class="xc-cards"></div>
+          <div id="xcTable"></div>
+          <div id="xcCharts"></div>
+          <div id="xcFinal"></div>
+          <div class="calc-report" data-calc-report="module-comparison"></div>
+
+          <div id="xcModalBack" class="fc-modal-back" hidden></div>
+          <div id="xcModal" class="fc-modal" hidden role="dialog" aria-modal="true" aria-label="Confirm final module"></div>
+        </section>
+
+        <!-- 10. FINANCIAL COMPARISON -->
+        <section id="financial-comparison" class="page-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Executive Decision Support</span>
+              <h3>Financial Comparison – Module-wise Expenditure</h3>
+              <p class="section-sub">Compares the saved Salary Simulation results of every increment module, shows the additional annual expenditure each one creates, and lets HR confirm one final module. Only current, successfully calculated results are compared - nothing is recalculated here and missing results are never shown as zero.</p>
+            </div>
+            <div class="sim-chips"><span class="pill-chip">FY <strong id="fcFy">—</strong></span></div>
+          </div>
+
+          <div class="panel fc-top">
+            <div class="fc-topgrid">
+              <label>Financial Year<select id="fcFySel" autocomplete="off"></select></label>
+              <label>Expenditure basis<select id="fcBasis" autocomplete="off"><option value="1">CTC1 (annual)</option><option value="2">CTC2 (annual)</option><option value="3">CTC3 (annual)</option></select></label>
+              <button type="button" class="secondary-btn" id="fcRefresh">Refresh</button>
+              <button type="button" class="secondary-btn" id="fcToSim">Open Salary Simulation →</button>
+            </div>
+            <div id="fcStatus"></div>
+          </div>
+
+          <div id="fcCards" class="fc-cards"></div>
+          <div id="fcCharts"></div>
+          <div id="fcDept"></div>
+          <div id="fcGrade"></div>
+          <div id="fcTable"></div>
+          <div id="fcFinal"></div>
+          <div class="calc-report" data-calc-report="financial-comparison"></div>
+
+          <div id="fcModalBack" class="fc-modal-back" hidden></div>
+          <div id="fcModal" class="fc-modal" hidden role="dialog" aria-modal="true" aria-label="Confirm selected module"></div>
+        </section>
+
+        <!-- 11. FINAL MODEL SELECTION -->
+        <section id="final-model-selection" class="page-section">
+          <div class="ap-s5" data-s5tabs></div><!-- Appraisal › Step 5 sub-tabs (appraisal.js) -->
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Governance &amp; Approval</span>
+              <h3>Final Model Selection</h3>
+              <p class="section-sub">Select and confirm the final model once. Final Approval and Increment Order Generation then use it automatically.</p>
+            </div>
+          </div>
+          <div id="fmLoad" class="fms-def" hidden>Loading module results…</div>
+          <div id="fmBanner"></div>
+
+          <div class="mc-card">
+            <h4 class="mc-title">Financial Year and Model Information</h4>
+            <div class="mc-bar">
+              <div class="mc-summary" id="fmSummary" aria-live="polite"></div>
+              <div class="mc-controls">
+                <button type="button" class="mc-btn" id="fmRefresh">Refresh</button>
+              </div>
+            </div>
+            <div class="mc-grid fms-grid">
+              <label>Financial Year<select id="fmFy"></select></label>
+              <label>Effective Date (required for approval)<input id="fmEff" type="date" aria-describedby="fmEffMsg" /><small id="fmEffMsg" class="fms-def" role="status"></small></label>
+              <label>Approved By<select id="fmBy"></select></label>
+            </div>
+          </div>
+
+          <div id="fmCards"></div>
+
+          <details class="mc-card fms-details">
+            <summary><h4 class="mc-title">Employee-wise Validation</h4><span id="fmEmpCount" class="fms-def"></span></summary>
+            <div class="mc-grid fms-grid">
+              <label>Search<input id="fmFQ" type="search" placeholder="Employee code or name" /></label>
+              <label>Module<select id="fmFModule"></select></label>
+              <label>Department<select id="fmFDept"></select></label>
+              <label>Issue Type<select id="fmFType"></select></label>
+            </div>
+            <div id="fmEmpTable" class="table-wrap fms-wrap fms-tall"></div>
+          </details>
+
+          <div class="mc-card" id="fmConfirmCard">
+            <h4 class="mc-title">Confirm Final Model</h4>
+            <div id="fmConfirmBox"></div>
+          </div>
+
+          <div class="mc-card" id="fmValCard">
+            <h4 class="mc-title">Calculation Validation Summary</h4>
+            <div id="fmValidation"></div>
+          </div>
+
+          <div id="fcConfirmedPanel"></div>
+
+          <div class="panel matrix-panel">
+            <div class="panel-header mc-head"><div class="panel-header-left"><h4>Approval History</h4></div></div>
+            <div id="fmHistory" class="table-wrap fms-wrap"></div>
+          </div>
+        </section>
+
+        <!-- 12. INCREMENT ORDER GENERATION -->
+        <section id="increment-order-generation" class="page-section">
+          <div class="ap-s5" data-s5tabs></div><!-- Appraisal › Step 5 sub-tabs (appraisal.js) -->
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Order Dispatch</span>
+              <h3>Increment Order Generation</h3>
+              <p class="section-sub">Increment orders are generated only from the model approved in Final Model Selection, using the approved employee-wise salary values.</p>
+            </div>
+            <div class="header-actions">
+              <button id="ioPrintAll" class="primary-btn" type="button">Print All Orders</button>
+            </div>
+          </div>
+          <div id="ioBanner"></div>
+          <div class="panel table-panel">
+            <div class="panel-header"><div><h4>Approved Increment Orders List</h4><span class="panel-sub" id="ioSub"></span></div></div>
+            <div id="ioTable" class="sim-table-wrap"></div>
+            <div id="ioNote" class="sim-note"></div>
+          </div>
+        </section>
+
+        <!-- 13. FINANCIAL YEAR MANAGEMENT -->
+        <section id="financial-year-management" class="page-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Planning Horizon</span>
+              <h3>Financial Year Management</h3>
+              <p class="section-sub">Manage business financial years and set the active planning cycle.</p>
+            </div>
+          </div>
+          <div class="two-column-form">
+            <form id="yearForm" class="panel form-panel">
+              <div class="panel-header">
+                <h4>Add Financial Year</h4>
+              </div>
+              <label>Year Identifier <input name="year_name" type="text" placeholder="2026-27" required /></label>
+              <label>Business Description <textarea name="description" rows="3" placeholder="Target business cycle..."></textarea></label>
+              <label class="checkbox-row"><input name="is_active" type="checkbox" /> Set as Active Financial Year</label>
+              <button type="submit" class="primary-btn">Save Financial Year</button>
+            </form>
+            <div class="panel form-panel">
+              <div class="panel-header">
+                <h4>Existing Financial Years</h4>
+              </div>
+              <div id="yearList" class="list-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 14. USER MANAGEMENT -->
+        <section id="user-management" class="page-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Access Control</span>
+              <h3>User & Role Management</h3>
+              <p class="section-sub">Manage authorized HR managers, finance leads, and operational reviewers.</p>
+            </div>
+          </div>
+          <div class="two-column-form">
+            <form id="userForm" class="panel form-panel">
+              <div class="panel-header">
+                <h4>Add Authorized User</h4>
+              </div>
+              <label>Full Name <input name="full_name" type="text" placeholder="Suresh Balaji" required /></label>
+              <label>Corporate Email <input name="email" type="email" placeholder="suresh.b@tvs.com" required /></label>
+              <label>Designation / Role <input name="role_name" type="text" placeholder="Compensation Specialist" required /></label>
+              <label>Department <input name="department" type="text" placeholder="Human Resources" required /></label>
+              <button type="submit" class="primary-btn">Save User Access</button>
+            </form>
+            <div class="panel form-panel">
+              <div class="panel-header">
+                <h4>Authorized System Users</h4>
+              </div>
+              <div id="userList" class="list-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 15. AUDIT HISTORY -->
+        <section id="audit-history" class="page-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Enterprise Compliance</span>
+              <h3>Audit & Governance Log</h3>
+              <p class="section-sub">Chronological audit trail of system configuration changes, simulation runs, and model approvals.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="enterprise-table">
+              <thead>
+                <tr>
+                  <th>Action</th>
+                  <th>Entity</th>
+                  <th>Authorized User</th>
+                  <th>Details & Description</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="auditTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 16. SETTINGS -->
+        <section id="settings" class="page-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">System Configuration</span>
+              <h3>Application Settings</h3>
+              <p class="section-sub">Core parameters, currency settings, review intervals, and enterprise preferences.</p>
+            </div>
+          </div>
+          <div class="two-column-form">
+            <form id="settingsForm" class="panel form-panel">
+              <div class="panel-header">
+                <h4>Add Setting</h4>
+              </div>
+              <label>Setting Key <input name="setting_key" type="text" placeholder="payroll_cycle" required /></label>
+              <label>Setting Value <input name="setting_value" type="text" placeholder="Monthly" required /></label>
+              <label>Description <textarea name="description" rows="3" placeholder="Context..."></textarea></label>
+              <button type="submit" class="primary-btn">Save Setting</button>
+            </form>
+            <div class="panel form-panel">
+              <div class="panel-header">
+                <h4>System Parameters</h4>
+              </div>
+              <div id="settingsList" class="list-stack"></div>
+            </div>
+          </div>
+        </section>
+        <section id="employee-history-report" class="page-section hr-report" aria-labelledby="hrTitle">
+          <div class="section-header hr-head">
+            <div>
+              <h3 id="hrTitle">Employee History &amp; Approval Report</h3>
+              <p class="hr-sub">10-Year Salary &amp; Appraisal History with Proposed Salary for Approval (All Employees)</p>
+            </div>
+            <div class="hr-actions">
+              <a class="primary-btn hr-btn" id="hrExcel" href="#" download>Export to Excel</a>
+              <a class="secondary-btn hr-btn" id="hrPdf" href="#" target="_blank" rel="noopener">Generate PDF (All)</a>
+              <a class="secondary-btn hr-btn" id="hrTemplate" href="#" download title="Import-format template plus the list of employee/year records that are missing">Download Template</a>
+            </div>
+          </div>
+          <form class="hr-filters" id="hrFilters" role="search" onsubmit="return false">
+            <label>Financial Year <select id="hrFy"></select></label>
+            <label>Proposed model <select id="hrModel" title="Saved Salary Simulation results used for the Proposed column"></select></label>
+            <label class="hr-q">Search <input id="hrQ" type="search" placeholder="Employee ID or name…" autocomplete="off" /></label>
+            <label>Department <select id="hrDept"><option value="">All</option></select></label>
+            <label>Grade <select id="hrGrade"><option value="">All</option></select></label>
+            <label>Approval Status <select id="hrStatus"><option value="">All</option><option value="APPROVED">Approved</option><option value="PENDING">Pending approval</option><option value="EXCLUDED">Excluded – data correction</option></select></label>
+            <button type="submit" class="primary-btn hr-btn" id="hrSearch">Search</button>
+            <button type="button" class="secondary-btn hr-btn" id="hrReset">Reset</button>
+          </form>
+          <div class="hr-info" id="hrInfo" role="status"></div>
+          <div class="hr-pager" id="hrPagerTop"></div>
+          <div id="hrList" class="hr-list" aria-live="polite"></div>
+          <div class="hr-pager" id="hrPagerBottom"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- FORMAL INCREMENT ORDER LETTER MODAL -->
+    <div id="orderLetterModal" class="modal-backdrop hidden">
+      <div class="modal-window">
+        <div class="modal-header-bar">
+          <span>Official TVS Sensing Solutions Increment Letter</span>
+          <div class="modal-actions">
+            <button class="primary-btn btn-sm" id="btnPrintModalLetter">Print Letter</button>
+            <button class="icon-button btn-close" id="btnCloseModalLetter">✕</button>
+          </div>
+        </div>
+        <div class="modal-letter-content" id="modalLetterBody"></div>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+    <script src="/salary-history.js"></script>
+    <script src="/pages.js"></script>
+    <script src="/orders.js"></script>
+    <script src="/fms.js"></script>
+    <script src="/exec.js"></script>
+    <script src="/journey.js"></script>
+    <script src="/promotab.js"></script>
+    <script src="/modelcreation.js"></script>
+    <script src="/salarycalc.js"></script>
+    <script src="/fincompare.js"></script>
+    <script src="/modulecomparison.js"></script>
+    <script src="/calcreport.js"></script>
+    <script src="/scoreupload.js"></script>
+    <script src="/appraisal.js"></script>
+    <script src="/history.js"></script>
+  </body>
+</html>

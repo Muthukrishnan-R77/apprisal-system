@@ -1,0 +1,70 @@
+TVS SENSING SOLUTIONS – CALCULATION ENGINE CORRECTION
+=====================================================
+
+User-selected rule
+------------------
+For a module whose salary basis is CTC, CTC1, CTC2 or CTC3:
+1. Calculate the increment in the selected basis.
+2. Convert annual CTC1/CTC2/CTC3 increments to a monthly equivalent by dividing by 12.
+3. Add the monthly-equivalent increment to current Basic.
+4. Recalculate Basic + DA.
+5. Recalculate Gross using the confirmed company formula:
+   Proposed Basic + current DA + HRA + Edn + Medi + Conv + Wash + Spl + PDA.
+   Blank allowance fields are treated as zero as in the existing formula verification.
+   Basic and DA are required; missing values are not replaced with zero.
+6. Continue through the existing PF, ESI, Bonus, Monthly CTC, CTC1, CTC2 and CTC3 dependency engine.
+
+Code changes
+------------
+- Added pure helper functions to calc.js:
+  - grossFromComponents()
+  - applyCtcIncrementToBasic()
+- Updated sim.js to apply the selected CTC-basis rule.
+- Added GROSS_COMPONENTS as the confirmed Gross recalculation method.
+- Updated the settings migration to move only NOT_CONFIGURED Basic/Gross settings
+  to the selected/confirmed methods. Existing non-default choices are preserved.
+- Updated the Salary Simulation UI formula dropdown and explanation.
+- Added unit and integration tests.
+- Added `npm run setup:test-calculation`, a TEST-ONLY setup command that checks all imported salary rows reproduce PF/ESI/Bonus, creates a database backup, and configures the matching test formulas without creating HR approvals.
+
+Validation performed
+--------------------
+- JavaScript syntax checks: calc.js, sim.js, public/sim.js.
+- calc.js unit tests: 24 passed, 0 failed.
+- CTC-basis integration test: 139/139 employees fully calculated, 0 null outputs,
+  using the explicit TEST ONLY configuration:
+    PF: 12% of Basic + DA
+    ESI: 0.75% of Gross
+    Bonus: 8.33% of Basic + DA
+    Monthly CTC: Gross + PF + ESI + Bonus
+    Annual CTC1: Monthly CTC x 12
+    CTC2 / CTC3: CURRENT_GAP
+- Integration test data is the project's 2025-26 sample salary data.
+- The integration test uses approved test configuration to verify the arithmetic.
+  It does not approve any formula for production.
+
+Test setup command
+------------------
+After importing the generated test CSV files into a separate test database, run:
+  npm run setup:test-calculation
+
+The script checks every salary row before changing settings. It aborts without
+changing settings if any required component is blank or if the test PF/ESI/Bonus
+formula does not match every imported salary row. It backs up the database first.
+The configured formulas remain provisional; no HR approvals are created.
+
+Important production limitation
+-------------------------------
+The code correction does NOT invent or automatically approve ESI, Bonus, CTC2 or
+CTC3 formulas. If those settings remain NOT_CONFIGURED in the live database,
+their downstream values will remain pending/null by design. Configure and approve
+those rules using company/HR-approved policy before production salary approval.
+
+The uploaded appraisal-score template is blank. Score-dependent percentage or
+matrix modules still need genuine appraisal scores. Fixed-value modules do not
+need an appraisal score unless the module is configured as matrix-driven.
+
+Backup
+------
+Before replacing the current project, back up the project folder and database.
+Do not replace the production database with synthetic test data.

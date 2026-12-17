@@ -1,0 +1,16 @@
+{
+  "name": "tvs-appraisal-simulation-system",
+  "version": "1.0.0",
+  "description": "TVS Sensing Solutions Employee Appraisal Simulation System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "setup:test-calculation": "node scripts/setup_test_calculation_settings.js --confirm-test-only",
+    "test": "node --test --test-concurrency=1 tests/calc_regression.test.js tests/score_upload.test.js tests/history_report.test.js && node scripts/test_calc.js",
+    "test:workbook": "node tests/run_tests.js"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  }
+}

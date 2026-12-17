@@ -1,0 +1,66 @@
+/* Financial Comparison + the confirmed-module panel on Final Model Selection. fc- classes only. Navy / white corporate palette. */
+#financial-comparison [hidden], #fcConfirmedPanel [hidden], .fc-modal[hidden], .fc-modal-back[hidden] { display: none !important; }
+#financial-comparison .fc-top { padding: 14px; }
+#financial-comparison .fc-topgrid { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+#financial-comparison label { display: flex; flex-direction: column; gap: 4px; font-size: 15px; font-weight: 600; color: #4F6F86; }
+#financial-comparison label select, #financial-comparison label input, #financial-comparison textarea { box-sizing: border-box; font-weight: 400; }
+#financial-comparison .fc-banner { margin: 12px 0 0; padding: 10px 14px; border-radius: 6px; border: 1px solid #C9DCEA; background: #EAF3FA; font-size: 16px; }
+#financial-comparison .fc-banner.warn, #fcConfirmedPanel .fc-banner.warn { background: #FFF4E5; border-color: #F0A860; }
+#financial-comparison .fc-banner.err, #fcConfirmedPanel .fc-banner.err { background: #FDECEA; border-color: #E8B4B0; }
+#financial-comparison .fc-banner.ok, #fcConfirmedPanel .fc-banner.ok { background: #E6F4EA; border-color: #A8D5B5; }
+#fcConfirmedPanel .fc-banner { margin: 0 0 12px; padding: 10px 14px; border-radius: 6px; border: 1px solid #C9DCEA; background: #EAF3FA; font-size: 16px; }
+.fc-st { padding: 2px 9px; border-radius: 10px; font-size: 14.5px; font-weight: 700; white-space: nowrap; }
+.fc-st.CURRENT { background: #E6F4EA; color: #1E6B3A; } .fc-st.OUTDATED { background: #FFF4E5; color: #9A5B00; } .fc-st.NOT_CALCULATED, .fc-st.NOT_READY { background: #ECEFF3; color: #4F6F86; }
+#financial-comparison .fc-stable { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 12px; }
+#financial-comparison .fc-stable th { background: #EAF3FA; color: #1F4E79; text-align: left; padding: 6px 8px; border: 1px solid #C9DCEA; }
+#financial-comparison .fc-stable td { padding: 6px 8px; border: 1px solid #C9DCEA; vertical-align: top; }
+#financial-comparison .fc-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin: 14px 0; }
+#financial-comparison .fc-card { background: #fff; border: 1px solid #C9DCEA; border-top: 5px solid #1F4E79; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+#financial-comparison .fc-card.low { border-top-color: #2E9E5B; box-shadow: 0 0 0 2px #CFEBD8; }
+#financial-comparison .fc-card.na { border-top-color: #9DB8CC; background: #F7FAFC; }
+#financial-comparison .fc-card h4 { margin: 0; color: #1F4E79; font-size: 17px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+#financial-comparison .fc-card .sub { font-size: 15px; color: #4F6F86; }
+#financial-comparison .fc-big { background: #1F4E79; color: #fff; border-radius: 6px; padding: 10px 12px; margin: 4px 0; }
+#financial-comparison .fc-big span { display: block; font-size: 14.5px; opacity: 0.85; } #financial-comparison .fc-big b { font-size: 24px; } #financial-comparison .fc-big small { display: block; font-size: 15px; opacity: 0.9; }
+#financial-comparison .fc-card dl { display: grid; grid-template-columns: auto 1fr 1fr; gap: 3px 8px; margin: 0; font-size: 15px; }
+#financial-comparison .fc-card dl dt { color: #4F6F86; } #financial-comparison .fc-card dl dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+#financial-comparison .fc-card .fc-kv { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 15px; } #financial-comparison .fc-card .fc-kv span { color: #4F6F86; } #financial-comparison .fc-card .fc-kv b { text-align: right; }
+#financial-comparison .fc-panel { background: #fff; border: 1px solid #C9DCEA; border-radius: 8px; padding: 14px; margin-top: 14px; }
+#financial-comparison .fc-panel h4 { margin: 0 0 2px; color: #1F4E79; } #financial-comparison .fc-panel .fc-sub { font-size: 15px; color: #4F6F86; margin-bottom: 10px; }
+#financial-comparison .fc-charts3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+#financial-comparison .fc-chart { border: 1px solid #DCE8F1; border-radius: 6px; padding: 8px; }
+#financial-comparison .fc-chart h5 { margin: 0 0 4px; color: #1F4E79; font-size: 16px; }
+#financial-comparison .fc-chart svg { width: 100%; height: auto; display: block; }
+#financial-comparison .fc-twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+#financial-comparison .fc-hbar { display: grid; grid-template-columns: 150px 1fr 150px; gap: 8px; align-items: center; font-size: 15px; margin: 6px 0; }
+#financial-comparison .fc-hbar i { display: block; height: 18px; border-radius: 3px; background: #1F4E79; } #financial-comparison .fc-hbar i.low { background: #2E9E5B; }
+#financial-comparison table.fc-tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
+#financial-comparison table.fc-tbl th { background: #EAF3FA; color: #1F4E79; border: 1px solid #C9DCEA; padding: 6px 8px; text-align: center; white-space: nowrap; }
+#financial-comparison table.fc-tbl th.l, #financial-comparison table.fc-tbl td.l { text-align: left; }
+#financial-comparison table.fc-tbl th.grp { background: #1F4E79; color: #fff; }
+#financial-comparison table.fc-tbl td { border: 1px solid #DCE8F1; padding: 5px 8px; text-align: right; font-variant-numeric: tabular-nums; }
+#financial-comparison table.fc-tbl tr.tot td { background: #EAF3FA; font-weight: 700; } #financial-comparison table.fc-tbl tr.key td { background: #F2F8FD; font-weight: 700; color: #1F4E79; }
+#financial-comparison table.fc-tbl td.na { color: #6C7F90; text-align: center; font-style: italic; }
+#financial-comparison .fc-scroll { overflow-x: auto; }
+#financial-comparison .fc-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 10px 0; }
+#financial-comparison .fc-opt { border: 2px solid #C9DCEA; border-radius: 8px; padding: 10px 12px; cursor: pointer; display: block; background: #fff; }
+#financial-comparison .fc-opt.sel { border-color: #1F4E79; background: #EAF3FA; } #financial-comparison .fc-opt.dis { opacity: 0.55; cursor: not-allowed; }
+#financial-comparison .fc-opt input { margin-right: 6px; }
+#financial-comparison .fc-opt b { color: #1F4E79; } #financial-comparison .fc-opt small { display: block; color: #4F6F86; margin-top: 2px; }
+#financial-comparison .fc-form { display: grid; grid-template-columns: 260px 1fr; gap: 12px; margin-top: 10px; }
+#financial-comparison .fc-form textarea { width: 100%; min-height: 70px; }
+#financial-comparison .fc-actions { display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+.fc-modal-back { position: fixed; inset: 0; background: rgba(31, 58, 82, 0.45); z-index: 200; }
+.fc-modal { position: fixed; z-index: 201; top: 6vh; left: 50%; transform: translateX(-50%); width: min(720px, 94vw); max-height: 88vh; overflow-y: auto; background: #fff; border-radius: 10px; padding: 18px 20px; box-shadow: 0 10px 40px rgba(31, 58, 82, 0.4); }
+.fc-modal h4 { margin: 0 0 8px; color: #1F4E79; } .fc-modal dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 16px; margin: 8px 0; } .fc-modal dd { margin: 0; text-align: right; font-weight: 600; }
+.fc-modal table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0; } .fc-modal th { background: #EAF3FA; color: #1F4E79; border: 1px solid #C9DCEA; padding: 5px 8px; text-align: left; } .fc-modal td { border: 1px solid #DCE8F1; padding: 5px 8px; }
+.fc-modal .fc-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 12px; }
+@media (max-width: 1100px) { #financial-comparison .fc-charts3, #financial-comparison .fc-twocol, #financial-comparison .fc-form { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { #financial-comparison .fc-hbar { grid-template-columns: 90px 1fr 110px; } }
+
+/* ---------- Final Model Selection employee-wise salary: Current (blue) / Proposed (green) columns - presentation only ---------- */
+.page-section table.fc-tbl.fc-salgrp th.g-cur { background: #E8F1FC !important; color: #174A83 !important; font-weight: 800; border-bottom: 3px solid #2F6DB5; }
+.page-section table.fc-tbl.fc-salgrp th.g-prop { background: #E5F5EA !important; color: #176B39 !important; font-weight: 800; border-bottom: 3px solid #2E8B57; }
+.page-section table.fc-tbl.fc-salgrp td.g-cur { background: #F4F8FE; color: #174A83; font-weight: 600; }
+.page-section table.fc-tbl.fc-salgrp td.g-prop { background: #F2FAF5; color: #176B39; font-weight: 700; }
+.page-section table.fc-tbl.fc-salgrp td.g-cur { border-left: 2px solid #2F6DB5; }

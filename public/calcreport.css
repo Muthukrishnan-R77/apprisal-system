@@ -1,0 +1,16 @@
+/* Calculation validation report. cr- classes only. */
+.cr-panel { background: #fff; border: 1px solid #D5E3F0; border-radius: 8px; padding: 12px 14px; margin-top: 12px; color: #173B5E; font-size: 16px; }
+.cr-panel h4 { margin: 0; color: #123B63; font-size: 18px; }
+.cr-sub { color: #5B7A96; font-size: 15px; margin: 2px 0; }
+.cr-mods { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-direction: column; gap: 4px; }
+.cr-mods li { padding: 6px 10px; border-radius: 6px; border: 1px solid #F0A860; background: #FFF4E5; }
+.cr-mods li.ok { border-color: #A8D5B5; background: #F1FAF4; }
+.cr-filters { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 8px; }
+.cr-filters label { display: flex; flex-direction: column; gap: 3px; font-weight: 600; }
+.cr-filters select { height: 34px; min-width: 170px; border: 1px solid #C9DCEA; border-radius: 6px; background: #fff; color: #173B5E; }
+.cr-scroll { overflow: auto; max-height: 460px; }
+.cr-tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
+.cr-tbl th { background: #EAF3FA; color: #123B63; border: 1px solid #C9DCEA; padding: 6px; text-align: left; position: sticky; top: 0; font-size: 14.5px; }
+.cr-tbl td { border: 1px solid #DCE8F1; padding: 5px 6px; vertical-align: top; }
+.cr-tbl td.n { text-align: right; white-space: nowrap; }
+.cr-tbl td.e { min-width: 230px; }

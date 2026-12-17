@@ -1,0 +1,92 @@
+/* Performance Management: Performance Score Upload & Score Upload History (compact HR dashboard, existing TVS palette) */
+.su-page .panel { background: #fff; border: 1px solid #d5e3f0; border-radius: 10px; padding: 14px 16px; margin: 0 0 12px; box-shadow: 0 1px 3px rgba(18, 59, 99, .06); }
+.su-page .panel-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.su-title { margin: 0 0 10px; font-size: 18px; font-weight: 700; color: #0a2544; }
+.su-sub { margin: 12px 0 6px; font-size: 16px; color: #0a2544; }
+.su-top { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; }
+@media (max-width: 1100px) { .su-top { grid-template-columns: 1fr; } }
+.su-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+.su-grid .su-file { grid-column: 1 / -1; }
+@media (max-width: 760px) { .su-grid { grid-template-columns: 1fr; } }
+.su-page label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; color: #1f3f61; }
+.su-page select, .su-page input[type="text"], .su-page input[type="file"] { font: inherit; font-weight: 400; font-size: 15px; padding: 7px 9px; border: 1px solid #b9cfe3; border-radius: 8px; background: #fff; color: #0f2742; min-height: 38px; }
+.su-page input[type="file"] { padding: 5px 6px; }
+.su-check { flex-direction: row !important; align-items: center; gap: 8px !important; margin: 12px 0 0; font-weight: 600; }
+.su-correct { margin-top: 8px; padding: 10px 12px; border: 1px solid #f0c58a; background: #fff8ec; border-radius: 8px; }
+.su-correct p { margin: 0 0 8px; font-size: 14px; }
+.su-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.su-actions a.secondary-btn, .su-page a.secondary-btn { text-decoration: none; display: inline-flex; align-items: center; }
+.su-inline { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.su-help ol { margin: 0 0 10px 18px; padding: 0; font-size: 14px; line-height: 1.5; color: #1f3f61; }
+.su-help li { margin-bottom: 4px; }
+.su-ranges { font-size: 13px; color: #1f3f61; }
+.su-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.su-chips span { background: #eaf3fa; border: 1px solid #c4d8ea; border-radius: 999px; padding: 2px 9px; font-size: 12.5px; color: #173b5e; }
+
+.su-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 0 0 8px; }
+@media (max-width: 1200px) { .su-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .su-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.su-card { background: #fff; border: 1px solid #d5e3f0; border-left: 4px solid #0067b8; border-radius: 10px; padding: 9px 12px; box-shadow: 0 1px 3px rgba(18, 59, 99, .06); }
+.su-card span { display: block; font-size: 13.5px; font-weight: 600; color: #46637f; }
+.su-card b { display: block; font-size: 24px; font-weight: 800; color: #0a2544; line-height: 1.2; }
+.su-card small { font-size: 12px; color: #46637f; }
+.su-card.good { border-left-color: #1e8e3e; } .su-card.good b { color: #1e7a37; }
+.su-card.warn { border-left-color: #e8a33d; } .su-card.warn b { color: #b26a00; }
+.su-card.bad { border-left-color: #d93025; } .su-card.bad b { color: #b3261e; }
+.su-note { font-size: 14px; color: #1f3f61; margin: 0 0 10px; }
+.su-muted { color: #5e7a95; font-size: 13.5px; }
+.su-warn-txt { color: #8a5300; }
+
+.su-tablewrap { overflow: auto; max-height: 420px; border: 1px solid #d5e3f0; border-radius: 8px; }
+.su-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+/* header colours follow the app tables (light blue, navy text); the 16px table text comes from enterprise.css */
+.page-section .su-table th { position: sticky; top: 0; z-index: 1; background: #eaf2fb; color: #13345b; text-align: left; padding: 8px 10px; white-space: nowrap; border-bottom: 1px solid #c4d8ea; }
+#pmHistory .su-table td:nth-child(1), #pmHistory .su-table td:nth-child(2), #pmHistory .su-table td:nth-child(9) { white-space: nowrap; }
+#pmHistory .su-table td:nth-child(10) .su-tag { white-space: normal; text-align: center; border-radius: 8px; }
+.su-table td { padding: 6px 9px; border-top: 1px solid #e3edf6; color: #0f2742; vertical-align: top; }
+.su-table tbody tr:nth-child(even) td { background: #f6f9fc; }
+.su-impact td { white-space: nowrap; } .su-impact td:last-child { white-space: normal; min-width: 200px; }
+.su-reason { font-size: 12px; color: #46637f; margin-top: 2px; }
+.su-tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #eaf3fa; color: #173b5e; border: 1px solid #c4d8ea; white-space: nowrap; }
+.su-tag.good { background: #e6f4ea; color: #1e7a37; border-color: #a8d5b5; }
+.su-tag.warn { background: #fff4e5; color: #8a5300; border-color: #f0c58a; }
+.su-tag.bad { background: #fdecea; color: #b3261e; border-color: #e8b4b0; }
+.su-small { padding: 4px 10px !important; min-height: 0 !important; font-size: 13px !important; }
+
+.su-confirm { position: sticky; bottom: 8px; z-index: 2; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; margin: 0 0 12px; background: #e6f4ea; border: 1px solid #a8d5b5; border-radius: 10px; box-shadow: 0 4px 14px rgba(10, 37, 68, .12); }
+.su-confirm span { flex: 1 1 280px; font-size: 15px; color: #0f2742; }
+.su-banner { margin: 10px 0 0; padding: 9px 12px; border-radius: 8px; border: 1px solid #d5e3f0; background: #eaf3fa; font-size: 14.5px; color: #173b5e; }
+.su-banner.ok { background: #e6f4ea; border-color: #a8d5b5; }
+.su-banner.warn { background: #fff4e5; border-color: #f0a860; }
+.su-banner.err { background: #fdecea; border-color: #e8b4b0; color: #8c1d18; }
+.su-ok { color: #1e7a37; font-weight: 600; } .su-bad { color: #b3261e; font-weight: 600; }
+
+/* ---------- Performance Management inside Salary Simulation: card next to Calculation Settings + inline panel ---------- */
+#salary-simulation .sc-toprow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); gap: 14px; align-items: stretch; margin-bottom: 14px; }
+#salary-simulation .sc-toprow > .panel { margin: 0; min-width: 0; }
+@media (max-width: 1100px) { #salary-simulation .sc-toprow { grid-template-columns: 1fr; } } /* stacked: Calculation Settings first */
+#salary-simulation .sc-pm { padding: 12px 18px; display: flex; flex-direction: column; gap: 10px; }
+#salary-simulation .sc-pm .sc-title { margin-bottom: 0; }
+#salary-simulation .sc-pm-fy { margin: 0; font-size: 15px; color: #35546f; }
+#salary-simulation .sc-pm-fy span { color: #6b8299; font-size: 13px; }
+#salary-simulation .sc-pm-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#salary-simulation .sc-pm-stat { border: 1px solid #d5e3f0; border-left: 4px solid #9fb8cf; border-radius: 8px; padding: 6px 10px; background: #f8fbfe; min-width: 0; }
+#salary-simulation .sc-pm-stat span { display: block; font-size: 13px; color: #4d6880; }
+#salary-simulation .sc-pm-stat b { display: block; font-size: 16px; color: #123B63; overflow-wrap: anywhere; }
+#salary-simulation .sc-pm-stat.good { border-left-color: #2e8b57; }
+#salary-simulation .sc-pm-stat.warn { border-left-color: #d08a00; }
+#salary-simulation .sc-pm-stat.bad { border-left-color: #c0392b; }
+#salary-simulation .sc-pm-actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+#salary-simulation .sc-pm-btn { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; font: inherit; font-size: 16px; font-weight: 600; color: #123B63; background: #fff; border: 1px solid #C8D8E8; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+#salary-simulation .sc-pm-btn:hover { background: #EAF3FA; border-color: #0872C5; }
+#salary-simulation .sc-pm-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(8, 114, 197, .25); }
+#salary-simulation .sc-pm-btn.active { background: #0872C5; border-color: #0872C5; color: #fff; }
+#salary-simulation .sc-pmpanel { padding: 12px 18px; margin-bottom: 14px; border-top: 3px solid #0872C5; }
+#salary-simulation .sc-pmhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+#salary-simulation .sc-pmhead h4 { margin: 0; color: #123B63; font-size: 20px; }
+#salary-simulation .sc-pm-note { margin: 0 0 10px; font-size: 14px; color: #4d6880; }
+#salary-simulation #pmRanges #rangeConfigPanel { margin: 0; }
+@media (max-width: 600px) { #salary-simulation .sc-pm-stats { grid-template-columns: 1fr; } }
+#salary-simulation .sc-pm-stat.wide { grid-column: 1 / -1; }
+#salary-simulation #pmRanges .form-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { #salary-simulation #pmRanges .form-row { grid-template-columns: 1fr; } }
